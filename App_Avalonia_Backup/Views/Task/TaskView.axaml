@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="XcmTriple.App.Views.Task.TaskView">
+
+    <DockPanel>
+        <!-- 工具栏 -->
+        <Border DockPanel.Dock="Top" Background="#2D2D30" Padding="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="刷新" Command="{Binding RefreshCommand}" Width="80"/>
+                <Button Content="新建任务" Command="{Binding CreateCommand}" Width="100"/>
+                <Separator Width="1" Background="#555"/>
+                <Button Content="提交审核" Command="{Binding SubmitCommand}" Width="100"/>
+                <Button Content="审核通过" Command="{Binding ApproveCommand}" Width="100"/>
+                <Button Content="启动" Command="{Binding StartCommand}" Width="80"/>
+                <Button Content="暂停" Command="{Binding PauseCommand}" Width="80"/>
+                <Button Content="完成" Command="{Binding CompleteCommand}" Width="80"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 数据表格 -->
+        <DataGrid ItemsSource="{Binding Tasks}" SelectedItem="{Binding SelectedTask}"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="任务名称" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="100"/>
+                <DataGridTextColumn Header="总数" Binding="{Binding TotalCount}" Width="80"/>
+                <DataGridTextColumn Header="OK数" Binding="{Binding OkCount}" Width="80"/>
+                <DataGridTextColumn Header="NG数" Binding="{Binding NgCount}" Width="80"/>
+                <DataGridTextColumn Header="合格率%" Binding="{Binding PassRate, StringFormat='{}{0:F2}'}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:XcmTriple.App.ViewModels.Shell"
+             x:Class="XcmTriple.App.Views.Shell.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+
+  <UserControl.Resources>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#FF0078D4"/>
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFF8F9FA"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FF212529"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#FF6C757D"/>
+  </UserControl.Resources>
+
+  <ScrollViewer>
+    <StackPanel Margin="30">
+
+      <!-- 欢迎词 -->
+      <TextBlock Text="{Binding WelcomeMessage}"
+                 FontSize="28"
+                 FontWeight="Bold"
+                 Foreground="{StaticResource TextPrimaryBrush}"
+                 Margin="0,0,0,30"/>
+
+      <!-- 快捷入口标题 -->
+      <TextBlock Text="快捷入口"
+                 FontSize="18"
+                 FontWeight="SemiBold"
+                 Foreground="{StaticResource TextSecondaryBrush}"
+                 Margin="0,0,0,15"/>
+
+      <!-- 图标网格 -->
+      <ItemsControl ItemsSource="{Binding QuickActions}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal"/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:QuickActionViewModel">
+            <Button Command="{Binding $parent[ItemsControl].DataContext.QuickActionCommand}"
+                    CommandParameter="{Binding}"
+                    Background="White"
+                    BorderBrush="#FFE0E0E0"
+                    CornerRadius="8"
+                    Width="140"
+                    Height="100"
+                    Margin="0,0,15,15"
+                    Padding="15">
+              <Button.Styles>
+                <Style Selector="Button:pointerover">
+                  <Setter Property="Background" Value="#FFF0F7FF"/>
+                  <Setter Property="BorderBrush" Value="#FF0078D4"/>
+                </Style>
+              </Button.Styles>
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+                <TextBlock Text="{Binding Icon}" FontSize="36" HorizontalAlignment="Center" Foreground="{StaticResource PrimaryBrush}"/>
+                <TextBlock Text="{Binding Name}"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontSize="14"
+                           HorizontalAlignment="Center"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

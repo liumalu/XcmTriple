@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="XcmTriple.App.Views.Category.CategoryTreeView">
+
+  <Grid ColumnDefinitions="280,*">
+    <!-- 左侧：分类树 -->
+    <Border Grid.Column="0" Background="#2D2D30" Padding="10">
+      <DockPanel>
+        <!-- 树形工具栏 -->
+        <Border DockPanel.Dock="Top" Margin="0,0,0,10">
+          <StackPanel Orientation="Horizontal" Spacing="5">
+            <Button Content="刷新" Command="{Binding RefreshCommand}" Width="70" Height="28"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 分类树 -->
+        <TreeView ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}">
+          <TreeView.ItemTemplate>
+            <TreeDataTemplate ItemsSource="{Binding Children}">
+              <TextBlock Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
+            </TreeDataTemplate>
+          </TreeView.ItemTemplate>
+        </TreeView>
+      </DockPanel>
+    </Border>
+
+    <!-- 右侧：分类详情及操作 -->
+    <Border Grid.Column="1" Background="#2D2D30" Padding="20" Margin="1,0,0,0">
+      <DockPanel>
+        <!-- 操作按钮 -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,20">
+          <Button Content="新增子分类" Command="{Binding AddChildCommand}" Width="100" Height="32"/>
+          <Button Content="编辑" Command="{Binding EditCommand}" Width="80" Height="32"/>
+          <Button Content="删除" Command="{Binding DeleteCommand}" Width="80" Height="32"/>
+        </StackPanel>
+
+        <!-- 详情显示 -->
+        <StackPanel Spacing="15" IsVisible="{Binding SelectedCategoryDetail, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Text="分类详情" FontSize="18" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10"/>
+
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="100,*">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="分类名称:" Foreground="#CCCCCC"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedCategoryDetail.Name}" Foreground="White"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="分类编码:" Foreground="#CCCCCC" Margin="0,8,0,0"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedCategoryDetail.Code}" Foreground="White" Margin="0,8,0,0"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="上级分类:" Foreground="#CCCCCC" Margin="0,8,0,0"/>
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedCategoryDetail.ParentName}" Foreground="White" Margin="0,8,0,0"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="层级:" Foreground="#CCCCCC" Margin="0,8,0,0"/>
+            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedCategoryDetail.Level}" Foreground="White" Margin="0,8,0,0"/>
+
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="排序顺序:" Foreground="#CCCCCC" Margin="0,8,0,0"/>
+            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedCategoryDetail.SortOrder}" Foreground="White" Margin="0,8,0,0"/>
+
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="启用状态:" Foreground="#CCCCCC" Margin="0,8,0,0"/>
+            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedCategoryDetail.IsActive}" Foreground="White" Margin="0,8,0,0"/>
+          </Grid>
+        </StackPanel>
+
+        <!-- 无选中提示 -->
+        <TextBlock Text="请选择左侧分类查看详情"
+                   Foreground="#888888"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   IsVisible="{Binding SelectedCategoryDetail, Converter={x:Static ObjectConverters.IsNull}}"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

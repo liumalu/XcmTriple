@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon />
+    <AssemblyName>XcmTriple.App</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.7" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="VM.Core">
+      <HintPath>$(VisionMasterSDKPath)\VM.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VM.PlatformSDKCS, Version=1.0.0.0, Culture=neutral, PublicKeyToken=c1484a72052ee3d4, processorArchitecture=MSIL">
+      <HintPath>$(VisionMasterSDKPath)\VM.PlatformSDKCS.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VMControls.WPF.Release">
+      <HintPath>$(VisionMasterSDKPath)\VMControls.WPF.Release.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VMControls.BaseInterface">
+      <HintPath>$(VisionMasterSDKPath)\VMControls.BaseInterface.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VMControls.Interface">
+      <HintPath>$(VisionMasterSDKPath)\VMControls.Interface.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VMControls.RenderInterface">
+      <HintPath>$(VisionMasterSDKPath)\VMControls.RenderInterface.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="WindowsFormsIntegration" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\XcmTriple.Core.csproj" />
+    <ProjectReference Include="..\Infrastructure\XcmTriple.Infrastructure.csproj" />
+    <ProjectReference Include="..\Services\XcmTriple.Services.csproj" />
+  </ItemGroup>
+
+</Project>

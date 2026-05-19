@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:XcmTriple.App.ViewModels.Task"
+        x:Class="XcmTriple.App.Views.Task.TaskEditDialog"
+        Title="{Binding Title}"
+        Width="500" Height="400"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+  <StackPanel Margin="20" Spacing="15">
+    <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="Bold" Foreground="White"/>
+
+    <!-- 任务名称 -->
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="任务名称:" Width="100" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <TextBox Text="{Binding Name}" Width="300" Watermark="请输入任务名称"/>
+    </StackPanel>
+
+    <!-- 产品选择 -->
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="产品:" Width="100" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <ComboBox Width="300" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="{Binding Name}" Width="200"/>
+              <TextBlock Text="{Binding Code}" Foreground="#888888"/>
+            </StackPanel>
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+    </StackPanel>
+
+    <!-- 计划开始时间 -->
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="计划开始时间:" Width="100" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <CalendarDatePicker SelectedDate="{Binding PlannedStartTime}" Width="200"/>
+    </StackPanel>
+
+    <!-- 总数量 -->
+    <StackPanel Orientation="Horizontal">
+      <TextBlock Text="总数量:" Width="100" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <NumericUpDown Value="{Binding TotalCount}" Minimum="0" Maximum="999999" Width="200" Increment="100"/>
+    </StackPanel>
+
+    <!-- 错误消息 -->
+    <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+    <!-- 按钮 -->
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,20,0,0">
+      <Button Content="保存" Command="{Binding SaveCommand}" Width="100" Height="32"/>
+      <Button Content="取消" Command="{Binding CancelCommand}" Width="100" Height="32"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

@@ -1,0 +1,64 @@
+<Window x:Class="XcmTriple.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wfh="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+        Title="XcmTriple OCR 检测系统"
+        Height="768" Width="1366"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部栏 -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="XcmTriple OCR 检测系统" Foreground="White" FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock x:Name="CurrentUserText" Text="操作员" Foreground="White" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                    <Button x:Name="LogoutButton" Content="退出" Padding="15,5" Background="#4A90D9" Foreground="White" BorderThickness="0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 主内容区 -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧菜单 -->
+            <Border Grid.Column="0" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+                <StackPanel x:Name="MenuPanel">
+                    <Button x:Name="MenuDashboard" Content="Dashboard" Height="40" Margin="5" Background="Transparent" BorderThickness="0"/>
+                    <Button x:Name="MenuTask" Content="任务管理" Height="40" Margin="5" Background="Transparent" BorderThickness="0"/>
+                    <Button x:Name="MenuProduct" Content="产品配置" Height="40" Margin="5" Background="Transparent" BorderThickness="0"/>
+                    <Button x:Name="MenuDetection" Content="实时监控" Height="40" Margin="5" Background="{StaticResource SecondaryBrush}" Foreground="White"/>
+                    <Button x:Name="MenuLog" Content="检测日志" Height="40" Margin="5" Background="Transparent" BorderThickness="0"/>
+                    <Button x:Name="MenuStatistics" Content="统计分析" Height="40" Margin="5" Background="Transparent" BorderThickness="0"/>
+                    <Button x:Name="MenuSettings" Content="系统设置" Height="40" Margin="5" Background="Transparent" BorderThickness="0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 右侧内容 -->
+            <ContentControl Grid.Column="1" x:Name="ContentArea" Margin="10"/>
+        </Grid>
+
+        <!-- 底部状态栏 -->
+        <Border Grid.Row="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock x:Name="VmStatusText" Text="VisionMaster: 未连接" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,20,0"/>
+                    <TextBlock x:Name="PlcStatusText" Text="PLC: 未连接" Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+                <TextBlock x:Name="CurrentTimeText" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="20,0" Foreground="{StaticResource TextSecondaryBrush}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

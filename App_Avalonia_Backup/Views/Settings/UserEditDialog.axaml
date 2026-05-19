@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="XcmTriple.App.Views.Settings.UserEditDialog"
+        Title="用户信息"
+        Width="400"
+        Height="380"
+        Background="#2D2D30"
+        CanResize="False">
+  <StackPanel Margin="20" Spacing="15">
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <TextBlock Text="用户名:" Width="80" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <TextBox Text="{Binding Username}" Width="250" PlaceholderText="请输入用户名"/>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <TextBlock Text="姓名:" Width="80" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <TextBox Text="{Binding RealName}" Width="250" PlaceholderText="请输入姓名"/>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <TextBlock Text="密码:" Width="80" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <TextBox Text="{Binding Password}" Width="250" PlaceholderText="留空则不修改密码"/>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <TextBlock Text="角色:" Width="80" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <ComboBox Width="250" SelectedIndex="{Binding RoleSelectedIndex}">
+        <ComboBoxItem Content="管理员"/>
+        <ComboBoxItem Content="车间管理员"/>
+        <ComboBoxItem Content="操作员"/>
+      </ComboBox>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <TextBlock Text="启用:" Width="80" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+      <CheckBox IsChecked="{Binding IsActive}" VerticalAlignment="Center"/>
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button Content="取消" Click="Cancel_Click" Width="80" Margin="0,0,10,0"/>
+      <Button Content="保存" Click="Save_Click" Width="80"/>
+    </StackPanel>
+  </StackPanel>
+</Window>

@@ -1,0 +1,218 @@
+using System.Runtime.InteropServices;
+using XcmTriple.Core.DTOs;
+using XcmTriple.Core.Enums;
+using XcmTriple.Core.Interfaces;
+
+namespace XcmTriple.Services.DetectionEngine;
+
+public class V4VisionMasterService : IDetectionEngine, IDisposable
+{
+    #region DLL Imports
+    [DllImport("VSVisionHandle.dll", CharSet = CharSet.Ansi)]
+    private static extern bool V4OpenAlgorithm(string workDir, string taskName, string rstPath);
+
+    [DllImport("VSVisionHandle.dll")]
+    private static extern bool V4CloseAlgorithm();
+
+    [DllImport("VSVisionHandle.dll")]
+    private static extern bool V4SetCharProbers(int length, int height, int minScore, int type);
+
+    [DllImport("VSVisionHandle.dll")]
+    private static extern bool V4SetRoiRegion(int x, int y, int w, int h);
+
+    [DllImport("VSVisionHandle.dll")]
+    private static extern bool V4SetTriggerMode(int mode);
+
+    [DllImport("VSVisionHandle.dll")]
+    private static extern bool V4SetImageData(byte[] data, int width, int height, int channel);
+
+    [DllImport("VSVisionHandle.dll", CharSet = CharSet.Ansi)]
+    private static extern bool V4GetOcrText(out IntPtr resultText, out IntPtr cutImagePath);
+
+    [DllImport("VSVisionHandle.dll")]
+    private static extern bool V4GetRunInfo(ref int ready, ref int run, ref int finish);
+
+    [DllImport("VSVisionHandle.dll", CharSet = CharSet.Ansi)]
+    private static extern void V4FreeString(IntPtr ptr);
+    #endregion
+
+    private bool _isAlgorithmLoaded = false;
+    private bool _isConnected = false;
+    private Guid _currentTaskId;
+    private string _workDir = string.Empty;
+    private string _taskName = string.Empty;
+    private string _rstPath = string.Empty;
+
+    public bool IsConnected => _isConnected;
+    public string? RtspUrl { get; set; }
+
+    public event Action<DetectionResultDto>? OnResultReceived;
+    public event Action<bool>? OnConnectionStateChanged;
+    public event Action? OnHeartbeatReceived;
+    public event Action? OnHeartbeatLost;
+    public event Action? OnReconnecting;
+    public event Action? OnReconnected;
+
+    public Task<bool> ConnectAsync(string ip, int port)
+    {
+        try
+        {
+            _isConnected = true;
+            OnConnectionStateChanged?.Invoke(true);
+            return Task.FromResult(true);
+        }
+        catch
+        {
+            _isConnected = false;
+            OnConnectionStateChanged?.Invoke(false);
+            return Task.FromResult(false);
+        }
+    }
+
+    public Task DisconnectAsync()
+    {
+        if (_isAlgorithmLoaded)
+        {
+            V4CloseAlgorithm();
+            _isAlgorithmLoaded = false;
+        }
+        _isConnected = false;
+        OnConnectionStateChanged?.Invoke(false);
+        return Task.CompletedTask;
+    }
+
+    public Task SendConfigAsync(VisionMasterConfigDto config)
+    {
+        return Task.CompletedTask;
+    }
+
+    public Task StartTaskAsync(Guid taskId)
+    {
+        _currentTaskId = taskId;
+        return Task.CompletedTask;
+    }
+
+    public Task StopTaskAsync(Guid taskId)
+    {
+        return Task.CompletedTask;
+    }
+
+    private bool InitializeAlgorithm(string workDir, string taskName, string rstPath)
+    {
+        if (_isAlgorithmLoaded)
+        {
+            return true;
+        }
+
+        _workDir = workDir;
+        _taskName = taskName;
+        _rstPath = rstPath;
+
+        _isAlgorithmLoaded = V4OpenAlgorithm(workDir, taskName, rstPath);
+        return _isAlgorithmLoaded;
+    }
+
+    private bool SetRoiRegion(int x, int y, int w, int h)
+    {
+        return V4SetRoiRegion(x, y, w, h);
+    }
+
+    private bool SetCharProbers(int length, int height, int minScore, int type)
+    {
+        return V4SetCharProbers(length, height, minScore, type);
+    }
+
+    private bool SetTriggerMode(int mode)
+    {
+        return V4SetTriggerMode(mode);
+    }
+
+    private bool ProcessImage(byte[] imageData, int width, int height, int channel)
+    {
+        return V4SetImageData(imageData, width, height, channel);
+    }
+
+    private DetectionResultDto? GetOcrResult()
+    {
+        IntPtr resultTextPtr;
+        IntPtr cutImagePathPtr;
+
+        if (!V4GetOcrText(out resultTextPtr, out cutImagePathPtr))
+        {
+            return null;
+        }
+
+        string resultText = string.Empty;
+        string cutImagePath = string.Empty;
+
+        try
+        {
+            if (resultTextPtr != IntPtr.Zero)
+            {
+                resultText = Marshal.PtrToStringAnsi(resultTextPtr);
+                V4FreeString(resultTextPtr);
+            }
+
+            if (cutImagePathPtr != IntPtr.Zero)
+            {
+                cutImagePath = Marshal.PtrToStringAnsi(cutImagePathPtr);
+                V4FreeString(cutImagePathPtr);
+            }
+        }
+        catch
+        {
+            // Handle marshaling error
+        }
+
+        if (string.IsNullOrEmpty(resultText))
+        {
+            return null;
+        }
+
+        var ocrResult = ParseOcrText(resultText);
+        ocrResult.TaskId = _currentTaskId;
+        ocrResult.ImagePath = cutImagePath;
+        ocrResult.DetectionTime = DateTime.Now;
+
+        return ocrResult;
+    }
+
+    private DetectionResultDto ParseOcrText(string ocrText)
+    {
+        var result = new DetectionResultDto
+        {
+            Barcode = $"BAR{DateTime.Now:yyyyMMddHHmmss}"
+        };
+
+        try
+        {
+            var parts = ocrText.Split(new[] { '|', ',', ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+
+            if (parts.Length >= 1)
+                result.ProductionDate = parts[0].Trim();
+            if (parts.Length >= 2)
+                result.ExpiryDate = parts[1].Trim();
+            if (parts.Length >= 3)
+                result.BatchNumber = parts[2].Trim();
+
+            var isValid = !string.IsNullOrEmpty(result.ProductionDate) &&
+                         !string.IsNullOrEmpty(result.ExpiryDate) &&
+                         !string.IsNullOrEmpty(result.BatchNumber);
+
+            result.Result = isValid ? DetectionResult.OK : DetectionResult.NG;
+            result.RejectReason = isValid ? null : "OCR识别失败";
+        }
+        catch
+        {
+            result.Result = DetectionResult.NG;
+            result.RejectReason = "OCR解析异常";
+        }
+
+        return result;
+    }
+
+    public void Dispose()
+    {
+        DisconnectAsync().Wait();
+    }
+}

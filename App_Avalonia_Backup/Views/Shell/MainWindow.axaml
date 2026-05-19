@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:XcmTriple.App.ViewModels.Shell"
+        xmlns:shell="clr-namespace:XcmTriple.App.Views.Shell"
+        x:Class="XcmTriple.App.Views.Shell.MainWindow"
+        Title="XcmTriple 三期检测系统"
+        Width="1280" Height="800"
+        Background="#1E1E1E">
+
+  <DockPanel>
+    <!-- 标题栏 -->
+    <Border DockPanel.Dock="Top" Background="#2D2D30" Padding="10">
+      <DockPanel>
+        <TextBlock Text="XcmTriple 三期检测系统" FontSize="18" FontWeight="Bold"
+                   VerticalAlignment="Center" Foreground="White"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+          <TextBlock Text="{Binding CurrentUserDisplay}" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+          <Button Content="退出" Width="60" Command="{Binding LogoutCommand}"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- 状态栏 -->
+    <Border DockPanel.Dock="Bottom" Background="#2D2D30" Padding="10,4">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Grid.Column="0" Text="{Binding StatusText}" Foreground="#888888" FontSize="12" VerticalAlignment="Center"/>
+        <TextBlock Grid.Column="1" Text="© 2026 XcmTriple" Foreground="#888888" FontSize="12" VerticalAlignment="Center"/>
+      </Grid>
+    </Border>
+
+    <!-- 左侧菜单 -->
+    <Border DockPanel.Dock="Left" Background="#2D2D30">
+      <shell:SideMenuView DataContext="{Binding SideMenu}"/>
+    </Border>
+
+    <!-- 主内容区 -->
+    <ContentControl Content="{Binding CurrentView}" Background="#FFF5F5F5" Margin="10"/>
+  </DockPanel>
+</Window>

@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="XcmTriple.App.Views.Product.ProductView">
+
+    <DockPanel>
+        <!-- 工具栏 -->
+        <Border DockPanel.Dock="Top" Background="#2D2D30" Padding="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="刷新" Command="{Binding RefreshCommand}" Width="80"/>
+                <Button Content="新增" Command="{Binding AddCommand}" Width="80"/>
+                <Button Content="编辑" Command="{Binding EditCommand}" Width="80"/>
+                <Button Content="删除" Command="{Binding DeleteCommand}" Width="80"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 数据表格 -->
+        <DataGrid ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="产品名称" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="产品代码" Binding="{Binding Code}" Width="150"/>
+                <DataGridTextColumn Header="描述" Binding="{Binding Description}" Width="*"/>
+                <DataGridCheckBoxColumn Header="启用" Binding="{Binding IsActive}" Width="60"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,99 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:XcmTriple.App.ViewModels.Auth"
+        x:Class="XcmTriple.App.Views.Auth.LoginView"
+        Title="登录 - XcmTriple"
+        Width="400" Height="320"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFFFFFFF"
+        CanResize="False">
+
+    <Window.Resources>
+        <!-- Primary Blue -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#FF0078D4"/>
+        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#FF006CBC"/>
+        <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#FF005A9E"/>
+
+        <!-- Status Colors -->
+        <SolidColorBrush x:Key="SuccessBrush" Color="#FF28A745"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="#FFFF7F00"/>
+        <SolidColorBrush x:Key="ErrorBrush" Color="#FFDC3545"/>
+
+        <!-- Text Colors -->
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FF212529"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#FF6C757D"/>
+
+        <!-- Border -->
+        <SolidColorBrush x:Key="BorderBrush" Color="#FFE0E0E0"/>
+        <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFF8F9FA"/>
+    </Window.Resources>
+
+    <Border Background="#FFF8F9FA" CornerRadius="12" Margin="30">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
+
+            <!-- 标题 -->
+            <TextBlock Text="XcmTriple 三期检测系统"
+                       FontSize="22" FontWeight="Bold"
+                       Foreground="{StaticResource PrimaryBrush}"
+                       HorizontalAlignment="Center"/>
+
+            <!-- 分隔线 -->
+            <Border Height="2" Background="{StaticResource PrimaryBrush}" Width="180" CornerRadius="1"/>
+
+            <!-- 用户名 -->
+            <Grid ColumnDefinitions="60,*" Width="300">
+                <TextBlock Text="账号:" VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}" FontSize="14"/>
+                <TextBox Grid.Column="1"
+                         Text="{Binding Username}"
+                         PlaceholderText="请输入账号"
+                         Height="38"
+                         FontSize="14"
+                         Background="{StaticResource InputBackgroundBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Padding="10,0"/>
+            </Grid>
+
+            <!-- 密码 -->
+            <Grid ColumnDefinitions="60,*" Width="300">
+                <TextBlock Text="密码:" VerticalAlignment="Center" Foreground="{StaticResource TextPrimaryBrush}" FontSize="14"/>
+                <TextBox Grid.Column="1"
+                         Text="{Binding Password}"
+                         PlaceholderText="请输入密码"
+                         Height="38"
+                         FontSize="14"
+                         PasswordChar="●"
+                         Background="{StaticResource InputBackgroundBrush}"
+                         BorderBrush="{StaticResource BorderBrush}"
+                         Padding="10,0"/>
+            </Grid>
+
+            <!-- 错误提示 -->
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="{StaticResource ErrorBrush}"
+                       FontSize="12"
+                       HorizontalAlignment="Center"
+                       IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <!-- 按钮组 -->
+            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center" Margin="0,5,0,0">
+                <Button Content="登录"
+                        Command="{Binding LoginCommand}"
+                        Width="110" Height="40"
+                        Background="{StaticResource PrimaryBrush}"
+                        Foreground="White"
+                        FontSize="14"
+                        FontWeight="Bold"
+                        CornerRadius="6"/>
+                <Button Content="重置"
+                        Command="{Binding ResetCommand}"
+                        Width="90" Height="40"
+                        Background="White"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        BorderBrush="{StaticResource BorderBrush}"
+                        FontSize="14"
+                        CornerRadius="6"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Border>
+</Window>

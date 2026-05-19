@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/App/">
+    <Project Path="App/XcmTriple.App.csproj" />
+  </Folder>
+  <Folder Name="/Core/">
+    <Project Path="Core/XcmTriple.Core.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/XcmTriple.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Services/">
+    <Project Path="Services/XcmTriple.Services.csproj" />
+  </Folder>
+</Solution>

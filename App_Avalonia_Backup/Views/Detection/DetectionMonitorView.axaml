@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="XcmTriple.App.Views.Detection.DetectionMonitorView">
+
+    <DockPanel>
+        <!-- 顶部任务信息横排展示 -->
+        <Border DockPanel.Dock="Top" Background="#F5F5F5" Padding="15" Margin="10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="任务名称:" Width="80"/>
+                <TextBlock Text="{Binding TaskName}" FontWeight="Bold" Margin="0,0,30,0"/>
+                <TextBlock Text="产品名称:" Width="80"/>
+                <TextBlock Text="{Binding ProductName}" Margin="0,0,30,0"/>
+                <TextBlock Text="运行状态:" Width="80"/>
+                <TextBlock Text="{Binding TaskStatus}" Foreground="Green" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 底部状态栏 -->
+        <Border DockPanel.Dock="Bottom" Background="#F5F5F5" Padding="15" Margin="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="0,0,30,0">
+                    <TextBlock Text="任务状态:" VerticalAlignment="Center"/>
+                    <Ellipse Width="10" Height="10" Margin="5,0" Fill="Green"/>
+                    <TextBlock Text="{Binding TaskStatus}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Text="VisionMaster:" VerticalAlignment="Center"/>
+                    <Ellipse Width="10" Height="10" Margin="5,0"/>
+                    <TextBlock Text="{Binding VisionMasterConnected}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal">
+                    <Button Content="启动" Command="{Binding StartCommand}" Margin="0,0,10,0" Width="80"/>
+                    <Button Content="停止" Command="{Binding StopCommand}" Margin="0,0,10,0" Width="80"/>
+                    <Button Content="重新计数" Command="{Binding ResetCountCommand}" Width="80"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 中间主区域 -->
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 中间上: 图像区域(80%) + 右侧信息面板(20%) -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 相机实时图像占80% -->
+                <Border Grid.Column="0" Background="{Binding CurrentResultBackgroundColor}" Margin="0,0,10,0">
+                    <Panel>
+                        <TextBlock Text="{Binding CurrentResultText}"
+                                   Foreground="White"
+                                   FontSize="48"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Panel>
+                </Border>
+
+                <!-- 右侧信息面板占20% -->
+                <StackPanel Grid.Column="1">
+                    <!-- 检测统计 -->
+                    <Border Background="#F5F5F5" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="检测统计" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="OK计数:" Width="60"/>
+                                <TextBlock Text="{Binding OkCount}" Foreground="Green" FontWeight="Bold"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="NG计数:" Width="60"/>
+                                <TextBlock Text="{Binding NgCount}" Foreground="Red" FontWeight="Bold"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="合格率:"/>
+                                <TextBlock Text="{Binding QualifiedRate}" FontWeight="Bold" Margin="5,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <!-- 中间下: 检测日志 -->
+            <Border Grid.Row="1" Background="#F5F5F5" Padding="10" Margin="0,10,0,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="检测日志 (最新100条)" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <DataGrid ItemsSource="{Binding DetectionLogs}" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="时间" Binding="{Binding Time}" Width="120"/>
+                            <DataGridTextColumn Header="结果" Binding="{Binding Result}" Width="60"/>
+                            <DataGridTextColumn Header="批次号" Binding="{Binding BatchNumber}" Width="150"/>
+                            <DataGridTextColumn Header="图片路径" Binding="{Binding ImagePath}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

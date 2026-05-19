@@ -1,0 +1,17 @@
+# Build results
+bin/
+obj/
+publish/
+
+# Large runtime files
+*.pdb
+*.exe
+*.dll
+
+# IDE
+.vs/
+.vscode/
+*.user
+
+# macOS
+.DS_Store

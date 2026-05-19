@@ -1,0 +1,164 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:XcmTriple.App.Views.Settings"
+             x:Class="XcmTriple.App.Views.Settings.SettingsView">
+
+    <UserControl.Resources>
+        <local:BoolToColorConverter x:Key="BoolToColorConverter"/>
+    </UserControl.Resources>
+
+    <StackPanel Margin="20" Spacing="20">
+        <TextBlock Text="系统设置" FontSize="24" FontWeight="Bold" Foreground="White"/>
+
+        <TabControl>
+            <!-- VisionMaster 通讯设置 -->
+            <TabItem Header="VisionMaster 通讯">
+                <Border Background="#2D2D30" Padding="20" Margin="0,10,0,0">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="VisionMaster 通讯设置" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                        <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto" Margin="0,10,0,0">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="IP 地址:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding VisionMasterIp}" Width="200" HorizontalAlignment="Left"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="端口:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding VisionMasterPort}" Minimum="1" Maximum="65535" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                            <Button Content="保存" Command="{Binding SaveVisionMasterCommand}" Width="100" Height="32"/>
+                            <TextBlock Text="{Binding VisionMasterStatusMessage}" VerticalAlignment="Center" Foreground="#07C160"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- 图片存储设置 -->
+            <TabItem Header="图片存储">
+                <Border Background="#2D2D30" Padding="20" Margin="0,10,0,0">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="图片存储设置" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                        <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto" Margin="0,10,0,0">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="OK 图片路径:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding OkImagePath}" Width="300" HorizontalAlignment="Left"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="NG 图片路径:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding NgImagePath}" Width="300" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                            <Button Content="保存" Command="{Binding SaveImageStorageCommand}" Width="100" Height="32"/>
+                            <TextBlock Text="{Binding ImageStorageStatusMessage}" VerticalAlignment="Center" Foreground="#07C160"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- VisionMaster 连接测试 -->
+            <TabItem Header="VisionMaster 连接测试">
+                <Border Background="#2D2D30" Padding="20" Margin="0,10,0,0">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="VisionMaster 连接测试" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,0,0,20"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="IP 地址:" Width="100" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                            <TextBox Text="{Binding VisionMasterIp}" IsReadOnly="True" Width="200"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <TextBlock Text="端口:" Width="100" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                            <TextBox Text="{Binding VisionMasterPort}" IsReadOnly="True" Width="200"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <Button Content="测试连接" Command="{Binding TestConnectionCommand}" Width="100"/>
+                            <Ellipse Width="12" Height="12" Margin="20,0,5,0" Fill="{Binding IsConnected, Converter={StaticResource BoolToColorConverter}}"/>
+                            <TextBlock Text="{Binding ConnectionStatus}" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                        </StackPanel>
+
+                        <TextBlock Text="心跳日志:" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+                        <Border BorderBrush="Gray" BorderThickness="1" Height="200">
+                            <ScrollViewer>
+                                <ItemsControl ItemsSource="{Binding HeartbeatLogs}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Foreground="#CCCCCC">
+                                                <Run Text="{Binding Time}"/>
+                                                <Run Text=" "/>
+                                                <Run Text="{Binding Message}"/>
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- PLC 通讯配置 -->
+            <TabItem Header="PLC 通讯">
+                <Border Background="#2D2D30" Padding="20" Margin="0,10,0,0">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="PLC 通讯配置" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                        <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,10,0,0">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="IP 地址:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding PlcIp}" Width="200" HorizontalAlignment="Left"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="端口:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding PlcPort}" Minimum="1" Maximum="65535" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="连接超时 (ms):" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding PlcConnectionTimeout}" Minimum="100" Maximum="30000" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="重试次数:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding PlcRetryCount}" Minimum="0" Maximum="10" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                            <Button Content="保存" Command="{Binding SavePlcCommand}" Width="100" Height="32"/>
+                            <Button Content="测试连接" Command="{Binding TestPlcConnectionCommand}" Width="100" Height="32"/>
+                            <TextBlock Text="{Binding PlcStatusMessage}" VerticalAlignment="Center" Foreground="#07C160"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- 相机配置 -->
+            <TabItem Header="相机配置">
+                <Border Background="#2D2D30" Padding="20" Margin="0,10,0,0">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="相机配置" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                        <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,10,0,0">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="IP 地址:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding CameraIp}" Width="200" HorizontalAlignment="Left"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="端口:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding CameraPort}" Minimum="1" Maximum="65535" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="分辨率:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <ComboBox Grid.Row="2" Grid.Column="1" SelectedItem="{Binding CameraResolution}" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0">
+                                <ComboBoxItem Content="1920x1080"/>
+                                <ComboBoxItem Content="1280x720"/>
+                                <ComboBoxItem Content="640x480"/>
+                            </ComboBox>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="曝光时间 (ms):" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding CameraExposure}" Minimum="1" Maximum="10000" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="增益:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding CameraGain}" Minimum="0" Maximum="10" Increment="0.1" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="触发模式:" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="0,10,0,0"/>
+                            <ComboBox Grid.Row="5" Grid.Column="1" SelectedItem="{Binding CameraTriggerMode}" Width="150" HorizontalAlignment="Left" Margin="0,10,0,0">
+                                <ComboBoxItem Content="External"/>
+                                <ComboBoxItem Content="Software"/>
+                            </ComboBox>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                            <Button Content="保存" Command="{Binding SaveCameraCommand}" Width="100" Height="32"/>
+                            <Button Content="测试连接" Command="{Binding TestCameraConnectionCommand}" Width="100" Height="32"/>
+                            <TextBlock Text="{Binding CameraStatusMessage}" VerticalAlignment="Center" Foreground="#07C160"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+        </TabControl>
+    </StackPanel>
+</UserControl>

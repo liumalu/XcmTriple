@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             x:Class="XcmTriple.App.Views.Log.LogQueryView">
+
+    <DockPanel>
+        <!-- 日志类型切换 Tabs -->
+        <Border DockPanel.Dock="Top" Background="#3E3E42" Padding="5">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Content="检测日志" Command="{Binding ToggleLogTypeCommand}" CommandParameter="True" Width="100"/>
+                <Button Content="系统日志" Command="{Binding ToggleLogTypeCommand}" CommandParameter="False" Width="100"/>
+                <Button Content="审计日志" Command="{Binding ShowAuditLogsCommand}" Width="100"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 检测日志 / 系统日志 Filter Toolbar -->
+        <Border DockPanel.Dock="Top" Background="#2D2D30" Padding="10"
+                IsVisible="{Binding !ShowAuditLogs}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="操作:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <TextBox Text="{Binding FilterAction}" Width="120"/>
+                <TextBlock Text="操作用户:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <TextBox Text="{Binding FilterUsername}" Width="120"/>
+                <TextBlock Text="开始时间:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <DatePicker SelectedDate="{Binding StartTime}" Width="150"/>
+                <TextBlock Text="结束时间:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <DatePicker SelectedDate="{Binding EndTime}" Width="150"/>
+                <Button Content="查询" Command="{Binding SearchCommand}" Width="80"/>
+                <Button Content="导出" Command="{Binding ExportCommand}" Width="80"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 审计日志 Filter Toolbar -->
+        <Border DockPanel.Dock="Top" Background="#2D2D30" Padding="10"
+                IsVisible="{Binding ShowAuditLogs}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="任务名称:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <TextBox Text="{Binding AuditTaskName}" Width="150"/>
+                <TextBlock Text="操作者:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <TextBox Text="{Binding AuditOperatorName}" Width="120"/>
+                <TextBlock Text="审核者:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <TextBox Text="{Binding AuditAuditorName}" Width="120"/>
+                <TextBlock Text="操作类型:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <ComboBox SelectedIndex="{Binding AuditActionTypeFilterIndex}" Width="140">
+                    <ComboBoxItem Content="全部"/>
+                    <ComboBoxItem Content="SubmitForAudit"/>
+                    <ComboBoxItem Content="Approve"/>
+                    <ComboBoxItem Content="Reject"/>
+                </ComboBox>
+                <TextBlock Text="开始时间:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <DatePicker SelectedDate="{Binding StartTime}" Width="150"/>
+                <TextBlock Text="结束时间:" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <DatePicker SelectedDate="{Binding EndTime}" Width="150"/>
+                <Button Content="查询" Command="{Binding SearchAuditCommand}" Width="80"/>
+                <Button Content="导出" Command="{Binding ExportAuditCommand}" Width="80"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 检测日志 DataGrid -->
+        <DataGrid ItemsSource="{Binding Logs}" SelectedItem="{Binding SelectedLog}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  IsVisible="{Binding ShowDetectionLogs}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="条码" Binding="{Binding Barcode}" Width="200"/>
+                <DataGridTextColumn Header="检测时间" Binding="{Binding DetectionTime, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}" Width="180"/>
+                <DataGridTextColumn Header="结果" Binding="{Binding Result}" Width="80"/>
+                <DataGridTextColumn Header="图片路径" Binding="{Binding ImagePath}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- 系统日志 DataGrid -->
+        <DataGrid ItemsSource="{Binding SystemLogs}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  IsVisible="{Binding !ShowDetectionLogs &amp; !ShowAuditLogs}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="时间" Binding="{Binding Timestamp, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}" Width="180"/>
+                <DataGridTextColumn Header="操作用户" Binding="{Binding Username}" Width="120"/>
+                <DataGridTextColumn Header="操作" Binding="{Binding Action}" Width="120"/>
+                <DataGridTextColumn Header="详情" Binding="{Binding Details}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- 审计日志 DataGrid -->
+        <DataGrid ItemsSource="{Binding AuditLogs}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  IsVisible="{Binding ShowAuditLogs}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="时间" Binding="{Binding Timestamp, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}" Width="160"/>
+                <DataGridTextColumn Header="操作者" Binding="{Binding OperatorName}" Width="100"/>
+                <DataGridTextColumn Header="审核者" Binding="{Binding AuditorName}" Width="100"/>
+                <DataGridTextColumn Header="操作类型" Binding="{Binding Action}" Width="100"/>
+                <DataGridTextColumn Header="任务名称" Binding="{Binding TaskName}" Width="150"/>
+                <DataGridTextColumn Header="原状态" Binding="{Binding OriginalStatus}" Width="80"/>
+                <DataGridTextColumn Header="新状态" Binding="{Binding NewStatus}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- 分页 -->
+        <Border DockPanel.Dock="Bottom" Background="#2D2D30" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+                <Button Content="上一页" Command="{Binding PrevPageCommand}" Width="80"/>
+                <TextBlock Text="{Binding CurrentPage, StringFormat='第 {0} 页'}" VerticalAlignment="Center" Foreground="White"/>
+                <TextBlock Text="{Binding TotalPages, StringFormat='共 {0} 页'}" VerticalAlignment="Center" Foreground="#CCCCCC"/>
+                <Button Content="下一页" Command="{Binding NextPageCommand}" Width="80"/>
+            </StackPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:XcmTriple.App.ViewModels.Shell"
+             x:Class="XcmTriple.App.Views.Shell.SideMenuView"
+             x:DataType="vm:SideMenuViewModel">
+
+  <UserControl.Styles>
+    <Style Selector="Button.menu-group">
+      <Setter Property="Background" Value="#252525"/>
+      <Setter Property="BorderThickness" Value="3,0,0,0"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="7,0"/>
+    </Style>
+    <Style Selector="Button.menu-group:pointerover">
+      <Setter Property="Background" Value="#3E3E42"/>
+      <Setter Property="BorderBrush" Value="#007ACC"/>
+    </Style>
+    <Style Selector="Button.menu-item">
+      <Setter Property="Background" Value="#2D2D30"/>
+      <Setter Property="BorderThickness" Value="3,0,0,0"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="31,0"/>
+      <Setter Property="Margin" Value="0,1"/>
+    </Style>
+    <Style Selector="Button.menu-item:pointerover">
+      <Setter Property="Background" Value="#3E3E42"/>
+      <Setter Property="BorderBrush" Value="#007ACC"/>
+    </Style>
+    <Style Selector="Button.menu-item.selected">
+      <Setter Property="Background" Value="#007ACC"/>
+      <Setter Property="BorderBrush" Value="#FFFFFF"/>
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel>
+    <!-- Collapse button -->
+    <Button DockPanel.Dock="Bottom"
+            Command="{Binding ToggleCollapseCommand}"
+            HorizontalAlignment="Center"
+            Margin="0,5"
+            Padding="8,4"
+            Background="Transparent">
+      <TextBlock Text="{Binding CollapseText}" Foreground="#888888" FontSize="11"/>
+    </Button>
+
+    <ScrollViewer>
+      <ItemsControl ItemsSource="{Binding MenuGroups}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:MenuGroupViewModel">
+            <StackPanel IsVisible="{Binding IsVisible}">
+              <!-- Top-level menu button -->
+              <Button Classes="menu-group"
+                      Command="{Binding $parent[ItemsControl].DataContext.ExpandGroupCommand}"
+                      CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="24,*">
+                  <TextBlock Text="{Binding Icon}" FontSize="14" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" Foreground="#CCCCCC" Margin="8,0,0,0"/>
+                </Grid>
+              </Button>
+
+              <!-- Sub-menu list -->
+              <ItemsControl ItemsSource="{Binding Items}" IsVisible="{Binding IsExpanded}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:MenuItemViewModel">
+                    <Button Classes="menu-item"
+                            Content="{Binding Name}"
+                            Command="{Binding $parent[UserControl].DataContext.NavigateCommand}"
+                            CommandParameter="{Binding}"
+                            ToolTip.Tip="{Binding Name}"
+                            IsVisible="{Binding IsVisible}"/>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>
